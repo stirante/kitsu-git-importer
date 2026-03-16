@@ -1,0 +1,15 @@
+services:
+  git-importer:
+    build:
+      context: .
+    container_name: git-importer
+    env_file:
+      - .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - git-importer-state:/var/lib/git-importer
+    restart: unless-stopped
+
+volumes:
+  git-importer-state:
