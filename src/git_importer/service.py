@@ -59,6 +59,8 @@ class ImportService:
         self._event_listener_started = False
         self._attachments_in_progress: set[str] = set()
         self._attachments_lock = threading.Lock()
+        settings.state_path.parent.mkdir(parents=True, exist_ok=True)
+        settings.repos_root.mkdir(parents=True, exist_ok=True)
         settings.tmp_root.mkdir(parents=True, exist_ok=True)
 
     def run_forever(self) -> None:

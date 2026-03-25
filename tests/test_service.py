@@ -66,3 +66,17 @@ def test_begin_attachment_import_rejects_duplicates(tmp_path: Path):
     assert service._begin_attachment_import("attachment-1") is False
     service._finish_attachment_import("attachment-1")
     assert service._begin_attachment_import("attachment-1") is True
+
+
+def test_service_init_creates_storage_directories(tmp_path: Path):
+    settings = build_settings(tmp_path / "nested")
+
+    assert settings.state_path.parent.exists() is False
+    assert settings.repos_root.exists() is False
+    assert settings.tmp_root.exists() is False
+
+    ImportService(settings)
+
+    assert settings.state_path.parent.is_dir() is True
+    assert settings.repos_root.is_dir() is True
+    assert settings.tmp_root.is_dir() is True
